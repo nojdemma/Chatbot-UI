@@ -2,19 +2,20 @@ import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import './ChatInput.css';
 
-// Vi definierar vad komponenten behöver "utifrån" (Props)
+// Define what the component needs "from the outside" (Props)
 interface ChatInputProps {
   onSendMessage: (message: string) => void;
 }
 
+// Declares and export a constant called ChatInput
 export const ChatInput = ({ onSendMessage }: ChatInputProps) => {
-  // State för att hålla koll på vad användaren skriver just nu
+  // State to keep track of what the user is currently typing
   const [text, setText] = useState('');
 
   const handleSend = () => {
     if (text.trim() !== '') {
       onSendMessage(text);
-      setText(''); // Rensa fältet efter att vi skickat
+      setText(''); // clear the input field after sending the message
     }
   };
 
